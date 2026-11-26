@@ -35,7 +35,7 @@ const myLinks = [
   {
     id: "tiktok",
     name: "TikTok",
-    url: "https://www.tiktok.com/@voice.inside.galaxy",
+    url: "https://www.tiktok.com/@voice.inside.galaxy?_r=1&_t=ZN-9BjDHAW3i46",
     type: "icon",
     iconClass: "fa-brands fa-tiktok",
     colorClass: "bg-tiktok"
