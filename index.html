@@ -24,17 +24,17 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: flex-start; /* Выравнивание по верху для скролла */
+      align-items: flex-start;
       padding: 20px 0;
     }
 
     /* --- ОКНО MACOS --- */
     .mac-window {
       width: 100%;
-      max-width: 420px; /* Оптимальная ширина для мобильного вида */
+      max-width: 420px;
       min-height: 100vh;
       border-radius: 24px;
-      background: rgba(30, 30, 30, 0.4); /* Темная полупрозрачная основа */
+      background: rgba(30, 30, 30, 0.4);
       backdrop-filter: blur(40px) saturate(150%);
       -webkit-backdrop-filter: blur(40px) saturate(150%);
       border: 1.5px solid rgba(255, 255, 255, 0.15);
@@ -55,7 +55,7 @@
       height: 100%;
       z-index: 0;
       overflow: hidden;
-      border-radius: 24px; /* Скругляем видео по окну */
+      border-radius: 24px;
     }
 
     .bg-video {
@@ -65,10 +65,9 @@
       position: absolute;
       top: 0;
       left: 0;
-      opacity: 0.6; /* Чуть затемняем видео, чтобы текст читался лучше */
+      opacity: 0.6;
     }
 
-    /* Градиент поверх видео для читаемости */
     .bg-container::after {
       content: '';
       position: absolute;
@@ -78,7 +77,7 @@
       pointer-events: none;
     }
 
-    /* --- TITLE BAR (ШАПКА ОКНА) --- */
+    /* --- TITLE BAR --- */
     .title-bar {
       height: 50px;
       display: flex;
@@ -109,13 +108,13 @@
       flex-grow: 1;
     }
 
-    /* --- КОНТЕНТ (СКРОЛЛИТСЯ) --- */
+    /* --- КОНТЕНТ --- */
     .content-area {
       flex-grow: 1;
       overflow-y: auto;
       position: relative;
       z-index: 2;
-      padding: 40px 20px 100px 20px; /* Отступ снизу для дока */
+      padding: 40px 20px 100px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -139,7 +138,7 @@
       gap: 12px;
     }
 
-    /* --- КНОПКИ В СТИЛЕ MACOS --- */
+    /* --- КНОПКИ --- */
     .link-btn {
       display: flex;
       align-items: center;
@@ -152,7 +151,7 @@
       -webkit-backdrop-filter: blur(10px);
       
       border: 1px solid rgba(255, 255, 255, 0.15); 
-      border-radius: 16px; /* Более квадратные, как в macOS виджетах */
+      border-radius: 16px;
       color: #fff; 
       text-decoration: none;
       font-size: 16px;
@@ -198,7 +197,6 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
 
-    /* Цвета иконок (из твоего оверлея) */
     .bg-twitch { background: #9146FF; color: #fff; }
     .bg-boosty { background: #f97316; color: #fff; }
     .bg-donatepay { background: #22c55e; color: #fff; }
@@ -221,16 +219,18 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* --- DOCK (НИЖНЯЯ ПАНЕЛЬ) --- */
+    /* --- DOCK С ЛОГОТИПОМ --- */
     .dock-container {
-      position: fixed; /* Фиксируем док внизу экрана телефона */
+      position: fixed;
       bottom: 20px; 
       left: 50%;
       transform: translateX(-50%);
       z-index: 100;
     }
     .dock {
-      display: flex; gap: 12px; padding: 10px 16px;
+      display: flex; 
+      gap: 12px; 
+      padding: 10px 16px;
       background: rgba(40, 40, 40, 0.6);
       backdrop-filter: blur(30px) saturate(150%);
       -webkit-backdrop-filter: blur(30px) saturate(150%);
@@ -238,19 +238,36 @@
       border-radius: 24px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
-    .dock-icon {
-      width: 40px; height: 40px; border-radius: 12px;
-      display: flex; justify-content: center; align-items: center;
-      transition: all 0.2s ease;
+    
+    .dock-logo {
+      width: 48px; 
+      height: 48px; 
+      border-radius: 12px;
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       cursor: pointer;
+      overflow: hidden;
     }
-    .dock-icon svg { width: 20px; height: 20px; fill: #ffffff; opacity: 0.8; }
-    .dock-icon:hover { transform: translateY(-5px) scale(1.1); background: rgba(255, 255, 255, 0.15); }
-    .dock-icon:hover svg { opacity: 1; }
+    
+    .dock-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Если логотип светлый, можно добавить mix-blend-mode: screen; или убрать фильтр ниже */
+      filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+    }
 
-    /* Скроллбар для контента */
+    .dock-logo:hover { 
+      transform: translateY(-8px) scale(1.1); 
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+    }
+
+    /* Скроллбар */
     .content-area::-webkit-scrollbar { width: 4px; }
     .content-area::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }
   </style>
@@ -259,7 +276,7 @@
   
   <div class="mac-window">
     
-    <!-- Шапка окна -->
+    <!-- Шапка -->
     <div class="title-bar">
       <div class="window-controls">
         <div class="control close"></div>
@@ -267,10 +284,10 @@
         <div class="control maximize"></div>
       </div>
       <div class="window-title">Voice Inside Galaxy</div>
-      <div style="width: 44px;"></div> <!-- Пустой блок для центровки заголовка -->
+      <div style="width: 44px;"></div>
     </div>
 
-    <!-- Фон внутри окна -->
+    <!-- Фон -->
     <div class="bg-container">
       <video 
         id="myVideo"
@@ -285,7 +302,7 @@
       </video>
     </div>
 
-    <!-- Скроллящийся контент -->
+    <!-- Контент -->
     <div class="content-area">
       <h1>@VoiceInsideGalaxy</h1>
       <div class="links" id="links-container"></div>
@@ -293,19 +310,18 @@
 
   </div>
 
-  <!-- Док внизу экрана (вне окна, как в macOS) -->
+  <!-- Док с логотипом -->
   <div class="dock-container">
     <div class="dock">
-      <div class="dock-icon" title="Twitch"><svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></div>
-      <div class="dock-icon" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
-      <div class="dock-icon" title="Telegram"><svg viewBox="0 0 48 48"><path d="M41.4193 7.30899C41.4193 7.30899 45.3046 5.79399 44.9808 9.47328C44.8729 10.9883 43.9016 16.2908 43.1461 22.0262L40.5559 39.0159C40.5559 39.0159 40.3401 41.5048 38.3974 41.9377C36.4547 42.3705 33.5408 40.4227 33.0011 39.9898C32.5694 39.6652 24.9068 34.7955 22.2086 32.4148C21.4531 31.7655 20.5897 30.4669 22.3165 28.9519L33.6487 18.1305C34.9438 16.8319 36.2389 13.8019 30.8426 17.4812L15.7331 27.7616C15.7331 27.7616 14.0063 28.8437 10.7686 27.8698L3.75342 25.7055C3.75342 25.7055 1.16321 24.0823 5.58815 22.459C16.3807 17.3729 29.6555 12.1786 41.4193 7.30899Z"/></svg></div>
+      <div class="dock-logo" title="Voice Inside Galaxy">
+        <img src="Photoroom_20261129_235317.png" alt="Logo">
+      </div>
     </div>
   </div>
 
   <script src="links.js"></script>
 
   <script>
-    // Автозапуск видео
     document.addEventListener("DOMContentLoaded", function() {
       const video = document.getElementById('myVideo');
       if (video) {
@@ -321,7 +337,6 @@
       }
     });
 
-    // Генерация кнопок
     document.addEventListener("DOMContentLoaded", function() {
       const container = document.getElementById('links-container');
       
@@ -357,7 +372,6 @@
         a.appendChild(iconDiv); a.appendChild(textNode); container.appendChild(a);
       });
 
-      // Быстрая анимация
       const buttons = document.querySelectorAll('.link-btn');
       requestAnimationFrame(() => {
         buttons.forEach((btn, index) => {
