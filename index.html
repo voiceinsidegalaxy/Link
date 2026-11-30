@@ -22,13 +22,13 @@
       overflow-x: hidden; 
     }
 
-    /* --- ВИДЕО ФОН (ИСПРАВЛЕНО: ТЕПЕРЬ СКРОЛЛИТСЯ ВМЕСТЕ С КОНТЕНТОМ) --- */
+    /* --- ВИДЕО ФОН (ИСПРАВЛЕНО: УБРАНЫ ЧЕРНЫЕ ПОЛОСЫ) --- */
     .bg-container {
-      position: absolute; /* Было fixed, стало absolute */
+      position: absolute;
       top: 0; left: 0;
       width: 100%; 
-      height: 100vh; 
-      height: 100lvh; 
+      min-height: 100vh; /* Минимум во весь экран */
+      height: 100%;      /* Растягивается по контенту */
       z-index: -1;
       overflow: hidden;
     }
@@ -36,6 +36,7 @@
     .bg-video {
       width: 100%;
       height: 100%;
+      min-height: 100vh; /* Видео всегда заполняет первый экран */
       object-fit: cover; 
       position: absolute;
       top: 0;
@@ -49,6 +50,7 @@
       top: 0; left: 0; right: 0; bottom: 0;
       background: linear-gradient(to bottom, rgba(224, 234, 245, 0.1) 0%, rgba(224, 234, 245, 0.6) 50%, rgba(224, 234, 245, 0.95) 100%);
       z-index: 1;
+      pointer-events: none; /* Чтобы клики проходили сквозь затемнение */
     }
 
     .container {
@@ -169,7 +171,6 @@
 </head>
 <body>
   
-  <!-- Видео теперь внутри потока документа -->
   <div class="bg-container">
     <video 
       id="myVideo"
