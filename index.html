@@ -15,6 +15,10 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      height: 100%;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: #000;
@@ -22,20 +26,26 @@
       overflow-x: hidden; 
     }
 
-    /* --- ФОН ТЕПЕРЬ ЧАСТЬ ПОТОКА (СКРОЛЛИТСЯ ВМЕСТЕ СО ВСЕМ) --- */
+    /* --- ОБЁРТКА: задаёт высоту всей страницы --- */
+    .page-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* --- ФОН: растягивается на высоту обёртки --- */
     .bg-container {
-      position: absolute; /* Было fixed, теперь absolute */
+      position: absolute;
       top: 0; left: 0;
-      width: 100%; 
-      height: 100%; /* Растягивается по контенту, не по экрану */
-      z-index: -1;
+      width: 100%;
+      height: 100%; /* 100% от .page-wrapper = высота контента */
+      z-index: 0;
       overflow: hidden;
     }
 
     .bg-video {
       width: 100%;
       height: 100%;
-      min-height: 100vh; /* Минимум высота экрана */
       object-fit: cover; 
       position: absolute;
       top: 0;
@@ -166,24 +176,31 @@
 </head>
 <body>
   
-  <div class="bg-container">
-    <video 
-      id="myVideo"
-      class="bg-video" 
-      autoplay 
-      loop 
-      muted 
-      playsinline
-      webkit-playsinline="true"
-      preload="auto"
-      disablepictureinpicture>
-      <source src="video.MP4" type="video/mp4">
-    </video>
-  </div>
+  <!-- Обёртка задаёт высоту страницы -->
+  <div class="page-wrapper">
+    
+    <!-- Фон растягивается на высоту обёртки -->
+    <div class="bg-container">
+      <video 
+        id="myVideo"
+        class="bg-video" 
+        autoplay 
+        loop 
+        muted 
+        playsinline
+        webkit-playsinline="true"
+        preload="auto"
+        disablepictureinpicture>
+        <source src="video.MP4" type="video/mp4">
+      </video>
+    </div>
 
-  <div class="container">
-    <h1>@VoiceInsideGalaxy</h1>
-    <div class="links" id="links-container"></div>
+    <!-- Контент определяет высоту обёртки -->
+    <div class="container">
+      <h1>@VoiceInsideGalaxy</h1>
+      <div class="links" id="links-container"></div>
+    </div>
+
   </div>
 
   <script src="links.js"></script>
