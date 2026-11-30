@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VoiceInsideGalaxy</title>
   
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <style>
@@ -15,32 +16,46 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      height: 100%;
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #000;
-      color: #000; 
+      color: #fff; 
       overflow-x: hidden; 
-    }
-
-    /* --- ОБЁРТКА: задаёт высоту всей страницы --- */
-    .page-wrapper {
-      position: relative;
-      width: 100%;
       min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start; /* Выравнивание по верху для скролла */
+      padding: 20px 0;
     }
 
-    /* --- ФОН: растягивается на высоту обёртки --- */
+    /* --- ОКНО MACOS --- */
+    .mac-window {
+      width: 100%;
+      max-width: 420px; /* Оптимальная ширина для мобильного вида */
+      min-height: 100vh;
+      border-radius: 24px;
+      background: rgba(30, 30, 30, 0.4); /* Темная полупрозрачная основа */
+      backdrop-filter: blur(40px) saturate(150%);
+      -webkit-backdrop-filter: blur(40px) saturate(150%);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+          0 30px 60px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* --- ВИДЕО ФОН ВНУТРИ ОКНА --- */
     .bg-container {
       position: absolute;
       top: 0; left: 0;
       width: 100%;
-      height: 100%; /* 100% от .page-wrapper = высота контента */
+      height: 100%;
       z-index: 0;
       overflow: hidden;
+      border-radius: 24px; /* Скругляем видео по окну */
     }
 
     .bg-video {
@@ -50,36 +65,68 @@
       position: absolute;
       top: 0;
       left: 0;
+      opacity: 0.6; /* Чуть затемняем видео, чтобы текст читался лучше */
     }
 
+    /* Градиент поверх видео для читаемости */
     .bg-container::after {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(to bottom, rgba(224, 234, 245, 0.1) 0%, rgba(224, 234, 245, 0.6) 50%, rgba(224, 234, 245, 0.95) 100%);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
       z-index: 1;
       pointer-events: none;
     }
 
-    /* --- КОНТЕНТ --- */
-    .container {
-      width: 100%;
-      max-width: 480px;
+    /* --- TITLE BAR (ШАПКА ОКНА) --- */
+    .title-bar {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+
+    .window-controls { display: flex; gap: 8px; }
+    .control {
+      width: 12px; height: 12px; border-radius: 50%;
+      box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.2);
+    }
+    .close { background-color: #FF5F56; }
+    .minimize { background-color: #FFBD2E; }
+    .maximize { background-color: #27C93F; }
+
+    .window-title {
+      font-weight: 600; font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 0.3px;
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    /* --- КОНТЕНТ (СКРОЛЛИТСЯ) --- */
+    .content-area {
+      flex-grow: 1;
+      overflow-y: auto;
+      position: relative;
+      z-index: 2;
+      padding: 40px 20px 100px 20px; /* Отступ снизу для дока */
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 250px 20px 60px 20px; 
-      position: relative;
-      z-index: 2;
-      margin: 0 auto; 
     }
 
     h1 {
-      font-size: 34px;
+      font-size: 28px;
       font-weight: 800;
-      margin-bottom: 30px;
-      color: #1a1a1a;
-      text-shadow: 0 4px 15px rgba(255,255,255,0.9); 
+      margin-bottom: 24px;
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.5); 
       opacity: 0;
       transform: translateY(20px);
       animation: fadeUpLoad 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s forwards;
@@ -89,38 +136,36 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
     }
 
+    /* --- КНОПКИ В СТИЛЕ MACOS --- */
     .link-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      padding: 12px 20px;
+      padding: 14px 20px;
       
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.2));
-      backdrop-filter: blur(12px) saturate(150%); 
-      -webkit-backdrop-filter: blur(12px) saturate(150%); 
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       
-      border: 1px solid rgba(255, 255, 255, 0.8); 
-      border-radius: 35px;
-      color: #000; 
+      border: 1px solid rgba(255, 255, 255, 0.15); 
+      border-radius: 16px; /* Более квадратные, как в macOS виджетах */
+      color: #fff; 
       text-decoration: none;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
       
-      box-shadow: 
-        0 8px 32px rgba(0, 0, 0, 0.1), 
-        inset 0 2px 10px rgba(255, 255, 255, 0.9), 
-        inset 0 -2px 5px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
       
-      height: 68px;
+      height: 60px;
       cursor: pointer;
       
       opacity: 0;
       transform: translateY(20px); 
-      transition: opacity 0.3s ease-out, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: all 0.3s ease;
     }
 
     .link-btn.visible {
@@ -128,58 +173,104 @@
       transform: translateY(0);
     }
 
+    .link-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: scale(1.02);
+    }
+
     .link-btn:active {
       transform: scale(0.98);
-      background: rgba(255, 255, 255, 0.7);
-      transition: transform 0.1s ease-out;
+      background: rgba(255, 255, 255, 0.25);
     }
 
     .icon-wrapper {
       position: absolute;
-      left: 8px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%); 
-      width: 50px; height: 50px;
-      border-radius: 50%;
+      width: 36px; height: 36px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      font-size: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
 
+    /* Цвета иконок (из твоего оверлея) */
     .bg-twitch { background: #9146FF; color: #fff; }
     .bg-boosty { background: #f97316; color: #fff; }
     .bg-donatepay { background: #22c55e; color: #fff; }
     .bg-telegram { background: #26A5E4; color: #fff; }
-    .bg-tiktok { background: #000000; color: #fff; }
+    .bg-tiktok { background: #000000; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
     .bg-youtube { background: #FF0000; color: #fff; }
     .bg-spotify { background: #1DB954; color: #fff; }
     .bg-apple { background: #FA243C; color: #fff; }
     .bg-linemusic { background: #06C755; color: #fff; }
 
-    .icon-wrapper img {
-      width: 26px; height: 26px;
-      display: block; margin: 0 auto; 
-      filter: brightness(0) invert(1); 
+    .icon-wrapper img, .icon-wrapper svg {
+      width: 20px; height: 20px;
+      display: block;
+      fill: #fff;
     }
-
-    .icon-wrapper svg {
-      width: 46px; height: 46px;
-      fill: #fff; display: block; margin: 0 auto; 
-    }
+    
+    .icon-wrapper img { filter: brightness(0) invert(1); }
 
     @keyframes fadeUpLoad {
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* --- DOCK (НИЖНЯЯ ПАНЕЛЬ) --- */
+    .dock-container {
+      position: fixed; /* Фиксируем док внизу экрана телефона */
+      bottom: 20px; 
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+    }
+    .dock {
+      display: flex; gap: 12px; padding: 10px 16px;
+      background: rgba(40, 40, 40, 0.6);
+      backdrop-filter: blur(30px) saturate(150%);
+      -webkit-backdrop-filter: blur(30px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .dock-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: flex; justify-content: center; align-items: center;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+    }
+    .dock-icon svg { width: 20px; height: 20px; fill: #ffffff; opacity: 0.8; }
+    .dock-icon:hover { transform: translateY(-5px) scale(1.1); background: rgba(255, 255, 255, 0.15); }
+    .dock-icon:hover svg { opacity: 1; }
+
+    /* Скроллбар для контента */
+    .content-area::-webkit-scrollbar { width: 4px; }
+    .content-area::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }
   </style>
 </head>
 <body>
   
-  <!-- Обёртка задаёт высоту страницы -->
-  <div class="page-wrapper">
+  <div class="mac-window">
     
-    <!-- Фон растягивается на высоту обёртки -->
+    <!-- Шапка окна -->
+    <div class="title-bar">
+      <div class="window-controls">
+        <div class="control close"></div>
+        <div class="control minimize"></div>
+        <div class="control maximize"></div>
+      </div>
+      <div class="window-title">Voice Inside Galaxy</div>
+      <div style="width: 44px;"></div> <!-- Пустой блок для центровки заголовка -->
+    </div>
+
+    <!-- Фон внутри окна -->
     <div class="bg-container">
       <video 
         id="myVideo"
@@ -189,23 +280,32 @@
         muted 
         playsinline
         webkit-playsinline="true"
-        preload="auto"
-        disablepictureinpicture>
+        preload="auto">
         <source src="video.MP4" type="video/mp4">
       </video>
     </div>
 
-    <!-- Контент определяет высоту обёртки -->
-    <div class="container">
+    <!-- Скроллящийся контент -->
+    <div class="content-area">
       <h1>@VoiceInsideGalaxy</h1>
       <div class="links" id="links-container"></div>
     </div>
 
   </div>
 
+  <!-- Док внизу экрана (вне окна, как в macOS) -->
+  <div class="dock-container">
+    <div class="dock">
+      <div class="dock-icon" title="Twitch"><svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></div>
+      <div class="dock-icon" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+      <div class="dock-icon" title="Telegram"><svg viewBox="0 0 48 48"><path d="M41.4193 7.30899C41.4193 7.30899 45.3046 5.79399 44.9808 9.47328C44.8729 10.9883 43.9016 16.2908 43.1461 22.0262L40.5559 39.0159C40.5559 39.0159 40.3401 41.5048 38.3974 41.9377C36.4547 42.3705 33.5408 40.4227 33.0011 39.9898C32.5694 39.6652 24.9068 34.7955 22.2086 32.4148C21.4531 31.7655 20.5897 30.4669 22.3165 28.9519L33.6487 18.1305C34.9438 16.8319 36.2389 13.8019 30.8426 17.4812L15.7331 27.7616C15.7331 27.7616 14.0063 28.8437 10.7686 27.8698L3.75342 25.7055C3.75342 25.7055 1.16321 24.0823 5.58815 22.459C16.3807 17.3729 29.6555 12.1786 41.4193 7.30899Z"/></svg></div>
+    </div>
+  </div>
+
   <script src="links.js"></script>
 
   <script>
+    // Автозапуск видео
     document.addEventListener("DOMContentLoaded", function() {
       const video = document.getElementById('myVideo');
       if (video) {
@@ -221,6 +321,7 @@
       }
     });
 
+    // Генерация кнопок
     document.addEventListener("DOMContentLoaded", function() {
       const container = document.getElementById('links-container');
       
@@ -239,7 +340,7 @@
           const img = document.createElement('img'); img.src = link.imgSrc; img.alt = link.name; iconDiv.appendChild(img);
         } else if (link.type === 'svg') {
           if (link.id === 'linemusic') {
-            iconDiv.innerHTML = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width: 26px; height: 26px; fill: none; stroke: #ffffff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; display: block;">
+            iconDiv.innerHTML = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width: 20px; height: 20px; fill: none; stroke: #ffffff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; display: block;">
               <path d="M8 5 L20 2" />
               <path d="M8 9 L20 6" />
               <path d="M8 9 V18" />
@@ -256,8 +357,8 @@
         a.appendChild(iconDiv); a.appendChild(textNode); container.appendChild(a);
       });
 
+      // Быстрая анимация
       const buttons = document.querySelectorAll('.link-btn');
-      
       requestAnimationFrame(() => {
         buttons.forEach((btn, index) => {
           btn.style.transitionDelay = `${index * 0.05}s`;
