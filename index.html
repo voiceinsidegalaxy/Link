@@ -196,7 +196,7 @@
     }
 
     .bg-twitch { background: #9146FF; }
-    .bg-boosty { background: #f97316; }
+    .bg-vigmarket { background: #000000; }
     .bg-donatepay { background: #22c55e; }
     .bg-telegram { background: #26A5E4; }
     .bg-tiktok { background: #000000; }
@@ -370,8 +370,7 @@
               <circle cx="17" cy="15" r="3" />
             </svg>`;
           } else {
-            const vb = (link.id === 'vigmarket') ? '0 0 1000 1000' : '0 0 248 248';
-            iconDiv.innerHTML = `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><path d="${link.svgPath}"/></svg>`;
+            iconDiv.innerHTML = `<svg viewBox="0 0 248 248" xmlns="http://www.w3.org/2000/svg"><path d="${link.svgPath}"/></svg>`;
           }
         }
 
