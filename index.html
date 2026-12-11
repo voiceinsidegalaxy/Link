@@ -370,7 +370,9 @@
               <circle cx="17" cy="15" r="3" />
             </svg>`;
           } else {
-            iconDiv.innerHTML = `<svg viewBox="0 0 248 248" xmlns="http://www.w3.org/2000/svg"><path d="${link.svgPath}"/></svg>`;
+            // ИЗМЕНЕНА ТОЛЬКО ЭТА СТРОКА (viewBox для VIG Market)
+            const vb = (link.id === 'vigmarket') ? '0 0 32 32' : '0 0 248 248';
+            iconDiv.innerHTML = `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><path d="${link.svgPath}"/></svg>`;
           }
         }
 
